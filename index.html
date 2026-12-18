@@ -40,26 +40,34 @@
     .header-inner {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .logo-area {
+    .logos {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 1.4rem;
     }
 
-    .logo-area img {
-      height: 48px;
+    .logos img {
+      height: 52px;
       width: auto;
+      object-fit: contain;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
     }
 
     .logo-text {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
@@ -67,7 +75,7 @@
 
     .logo-text span {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--text-muted);
     }
@@ -79,13 +87,14 @@
       font-weight: 600;
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f2 50%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
-      padding: 3.5rem 1.5rem 3rem;
+      padding: 3.2rem 1.5rem 2.8rem;
     }
 
     .hero-inner {
@@ -94,19 +103,19 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
       max-width: 18ch;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .hero .subtitle {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--ifsp-green-dark);
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .hero p {
@@ -116,7 +125,7 @@
     }
 
     .meta {
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem 1.5rem;
@@ -154,7 +163,6 @@
       border-radius: 2px;
     }
 
-    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -235,6 +243,8 @@
 
     @media (max-width: 700px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .logos { gap: 1rem; }
+      .logos img { height: 44px; }
     }
 
     .link-card {
@@ -295,14 +305,21 @@
   <!-- Header -->
   <header>
     <div class="header-inner">
-      <div class="logo-area">
-        <!-- Logo oficial IFSP (versão simplificada horizontal) -->
+      <div class="logos">
+        <!-- Logo IFSP -->
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Instituto_Federal_de_S%C3%A3o_Paulo_-_Marca_Vertical_2015.svg/200px-Instituto_Federal_de_S%C3%A3o_Paulo_-_Marca_Vertical_2015.svg.png" 
-             alt="Logo Instituto Federal de São Paulo" 
-             onerror="this.style.display='none'">
+             alt="Logo IFSP">
+        
+        <div class="logo-divider"></div>
+
+        <!-- Logo UFSCar -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Ufscar-logo.png/220px-Ufscar-logo.png" 
+             alt="Logo UFSCar"
+             onerror="this.src='https://www.ufscar.br/++theme++ufscar-theme/images/logo-ufscar.png'">
+        
         <div class="logo-text">
           IFSP – Campus Hortolândia
-          <span>PACTec • Iniciação Científica</span>
+          <span>PACTec • FAI•UFSCar</span>
         </div>
       </div>
       <div class="badge">Projeto em andamento</div>
@@ -412,7 +429,7 @@
     <div class="footer-inner">
       <div>
         <div class="footer-title">IFSP – Campus Hortolândia</div>
-        <div>Programa PACTec • Iniciação Científica</div>
+        <div>Programa PACTec • FAI•UFSCar</div>
       </div>
       <div>
         <div>Projeto de Navegação Autônoma com ROS 2</div>
