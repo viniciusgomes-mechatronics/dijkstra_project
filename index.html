@@ -1,22 +1,59 @@
-Navegação Autônoma com ROS: Algoritmo de Dijkstra em Ambiente de Ensino em Nuvem
-Iniciação científica PACTec, IFSP Hortolândia. Aluno: Vinícius José da Silva Gomes. Orientador: Luiz Marangoni.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navegação Autônoma com ROS: Algoritmo de Dijkstra</title>
+<style>
+  :root { --fundo:#fbfbf8; --texto:#1c2b2a; --suave:#5c6b69; --linha:#d8dfdc; --ok:#1f9d55; --destaque:#0b5d6b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#14201f; --texto:#e8efed; --suave:#9fb0ad; --linha:#2c3d3b; --ok:#3ecf7a; --destaque:#6cc4d3; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font-family: Georgia, "Times New Roman", serif; line-height:1.65; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+  .sub { color: var(--suave); margin: 0; }
+  a { color: var(--destaque); }
+  ul.roadmap { list-style: none; padding: 0; margin: 0; }
+  ul.roadmap li { padding: .55rem 0 .55rem 2rem; position: relative; border-bottom: 1px solid var(--linha); }
+  ul.roadmap li::before { content: "\2B1C"; position: absolute; left: 0; }
+  ul.roadmap li.feito::before { content: "\2705"; }
+  ul.roadmap li.feito a { color: var(--ok); font-weight: bold; }
+  .pendente { color: var(--suave); }
+  a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Navegação Autônoma com ROS: Algoritmo de Dijkstra em Ambiente de Ensino em Nuvem</h1>
+    <p class="sub">Iniciação científica PACTec, IFSP Hortolândia. Aluno: Vinícius José da Silva Gomes. Orientador: Luiz Marangoni.</p>
+  </header>
 
-Resumo do projeto
-O projeto implementa o algoritmo de Dijkstra para planejamento de rotas de um robô móvel, usando o ROS 2 em Linux (Ubuntu 24.04) dentro de um container Docker. A navegação é simulada no Gazebo (3D) e visualizada no RQT (2D). O software é escrito em Python e o mapa vem de um arquivo de coordenadas gerado por SLAM. O robô de referência é o Roomba. O ambiente será empacotado para rodar em nuvem (GitHub Codespaces), para uso em ensino.
+  <h2>Resumo do projeto</h2>
+  <p>O projeto implementa o algoritmo de Dijkstra para planejamento de rotas de um robô móvel, usando o ROS 2 em Linux (Ubuntu 24.04) dentro de um container Docker. A navegação é simulada no Gazebo (3D) e visualizada no RQT (2D). O software é escrito em Python e o mapa vem de um arquivo de coordenadas gerado por SLAM. O robô de referência é o Roomba. O ambiente será empacotado para rodar em nuvem (GitHub Codespaces), para uso em ensino.</p>
 
-Roadmap
-Criação do repositório no GitHub
-Criação do README
-Arquivo .gitignore
-Controle de versão com Git (ramo main e ramos por etapa)
-Site do projeto no github.io
-Ambiente Linux 24.04 (Noble) no Docker
-ROS 2 Jazzy no Docker e no VSCode
-Implementação do algoritmo de Dijkstra em Python
-Simulação no Gazebo e visualização no RQT
-Arquivos do projeto
-Repositório dijkstra_project no GitHub
+  <h2>Roadmap</h2>
+  <ul class="roadmap">
+    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">Criação do repositório no GitHub</a></li>
+    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/README.md">Criação do README</a></li>
+    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/.gitignore">Arquivo .gitignore</a></li>
+    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/branches">Controle de versão com Git (ramo main e ramos por etapa)</a></li>
+    <li class="feito"><a href="https://viniciusgomes-mechatronics.github.io/dijkstra_project/">Site do projeto no github.io</a></li>
+    <li class="pendente">Ambiente Linux 24.04 (Noble) no Docker</li>
+    <li class="pendente">ROS 2 Jazzy no Docker e no VSCode</li>
+    <li class="pendente">Implementação do algoritmo de Dijkstra em Python</li>
+    <li class="pendente">Simulação no Gazebo e visualização no RQT</li>
+  </ul>
 
-Fale conosco
-Aluno: vinicius.jose1@aluno.ifsp.edu.br
-Orientador: marangoni@ifsp.edu.br
+  <h2>Arquivos do projeto</h2>
+  <p><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">Repositório dijkstra_project no GitHub</a></p>
+
+  <h2>Fale conosco</h2>
+  <p>Aluno: <a href="mailto:vinicius.jose1@aluno.ifsp.edu.br">vinicius.jose1@aluno.ifsp.edu.br</a><br>
+  Orientador: <a href="mailto:marangoni@ifsp.edu.br">marangoni@ifsp.edu.br</a></p>
+</main>
+</body>
+</html>
