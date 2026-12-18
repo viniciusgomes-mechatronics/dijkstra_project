@@ -1,59 +1,428 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Navegação Autônoma com ROS: Algoritmo de Dijkstra</title>
-<style>
-  :root { --fundo:#fbfbf8; --texto:#1c2b2a; --suave:#5c6b69; --linha:#d8dfdc; --ok:#1f9d55; --destaque:#0b5d6b; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fundo:#14201f; --texto:#e8efed; --suave:#9fb0ad; --linha:#2c3d3b; --ok:#3ecf7a; --destaque:#6cc4d3; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--fundo); color:var(--texto); font-family: Georgia, "Times New Roman", serif; line-height:1.65; }
-  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
-  h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
-  .sub { color: var(--suave); margin: 0; }
-  a { color: var(--destaque); }
-  ul.roadmap { list-style: none; padding: 0; margin: 0; }
-  ul.roadmap li { padding: .55rem 0 .55rem 2rem; position: relative; border-bottom: 1px solid var(--linha); }
-  ul.roadmap li::before { content: "\2B1C"; position: absolute; left: 0; }
-  ul.roadmap li.feito::before { content: "\2705"; }
-  ul.roadmap li.feito a { color: var(--ok); font-weight: bold; }
-  .pendente { color: var(--suave); }
-  a:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navegação Autônoma com ROS | Algoritmo de Dijkstra – IFSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ifsp-green: #2F9E41;
+      --ifsp-green-dark: #247a33;
+      --ifsp-red: #CD191E;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --bg: #f8faf8;
+      --card: #ffffff;
+      --border: #e2e8e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-area img {
+      height: 48px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      background: var(--ifsp-green);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f2 50%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      max-width: 18ch;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--ifsp-green-dark);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 62ch;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .meta strong { color: var(--text); font-weight: 600; }
+
+    /* Main content */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.2em;
+      background: var(--ifsp-green);
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .resumo p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Roadmap */
+    .roadmap-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .roadmap-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .roadmap-list li:hover {
+      border-color: #b7e0bc;
+      box-shadow: 0 2px 8px rgba(47, 158, 65, 0.08);
+    }
+
+    .check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .feito .check {
+      background: var(--ifsp-green);
+      color: white;
+    }
+
+    .pendente .check {
+      background: #f0f0f0;
+      color: #999;
+      border: 1px solid #ddd;
+    }
+
+    .feito a {
+      color: var(--ifsp-green-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .feito a:hover { text-decoration: underline; }
+
+    .pendente span {
+      color: var(--text-muted);
+    }
+
+    /* Arquivos + Contato */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .link-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .link-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .link-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .link-card:hover {
+      border-color: var(--ifsp-green);
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #ccc;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    footer a {
+      color: #a8e6b0;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-title {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+  </style>
 </head>
 <body>
-<main>
+
+  <!-- Header -->
   <header>
-    <h1>Navegação Autônoma com ROS: Algoritmo de Dijkstra em Ambiente de Ensino em Nuvem</h1>
-    <p class="sub">Iniciação científica PACTec, IFSP Hortolândia. Aluno: Vinícius José da Silva Gomes. Orientador: Luiz Marangoni.</p>
+    <div class="header-inner">
+      <div class="logo-area">
+        <!-- Logo oficial IFSP (versão simplificada horizontal) -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Instituto_Federal_de_S%C3%A3o_Paulo_-_Marca_Vertical_2015.svg/200px-Instituto_Federal_de_S%C3%A3o_Paulo_-_Marca_Vertical_2015.svg.png" 
+             alt="Logo Instituto Federal de São Paulo" 
+             onerror="this.style.display='none'">
+        <div class="logo-text">
+          IFSP – Campus Hortolândia
+          <span>PACTec • Iniciação Científica</span>
+        </div>
+      </div>
+      <div class="badge">Projeto em andamento</div>
+    </div>
   </header>
 
-  <h2>Resumo do projeto</h2>
-  <p>O projeto implementa o algoritmo de Dijkstra para planejamento de rotas de um robô móvel, usando o ROS 2 em Linux (Ubuntu 24.04) dentro de um container Docker. A navegação é simulada no Gazebo (3D) e visualizada no RQT (2D). O software é escrito em Python e o mapa vem de um arquivo de coordenadas gerado por SLAM. O robô de referência é o Roomba. O ambiente será empacotado para rodar em nuvem (GitHub Codespaces), para uso em ensino.</p>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Navegação Autônoma com ROS</h1>
+      <div class="subtitle">Algoritmo de Dijkstra em Ambiente de Ensino em Nuvem</div>
+      <p>
+        Implementação do algoritmo de Dijkstra para planejamento de rotas de um robô móvel 
+        utilizando ROS 2, Docker e Ubuntu 24.04, com simulação no Gazebo e visualização no RQT.
+      </p>
+      <div class="meta">
+        <div><strong>Aluno:</strong> Vinícius José da Silva Gomes</div>
+        <div><strong>Orientador:</strong> Luiz Marangoni</div>
+        <div><strong>Instituição:</strong> IFSP Hortolândia</div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Roadmap</h2>
-  <ul class="roadmap">
-    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">Criação do repositório no GitHub</a></li>
-    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/README.md">Criação do README</a></li>
-    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/.gitignore">Arquivo .gitignore</a></li>
-    <li class="feito"><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/branches">Controle de versão com Git (ramo main e ramos por etapa)</a></li>
-    <li class="feito"><a href="https://viniciusgomes-mechatronics.github.io/dijkstra_project/">Site do projeto no github.io</a></li>
-    <li class="pendente">Ambiente Linux 24.04 (Noble) no Docker</li>
-    <li class="pendente">ROS 2 Jazzy no Docker e no VSCode</li>
-    <li class="pendente">Implementação do algoritmo de Dijkstra em Python</li>
-    <li class="pendente">Simulação no Gazebo e visualização no RQT</li>
-  </ul>
+  <main>
+    <!-- Resumo -->
+    <section>
+      <h2>Resumo do projeto</h2>
+      <div class="card resumo">
+        <p>
+          O projeto implementa o algoritmo de Dijkstra para planejamento de rotas de um robô móvel, 
+          usando o ROS 2 em Linux (Ubuntu 24.04) dentro de um container Docker. A navegação é simulada 
+          no Gazebo (3D) e visualizada no RQT (2D). O software é escrito em Python e o mapa vem de um 
+          arquivo de coordenadas gerado por SLAM. O robô de referência é o Roomba. O ambiente será 
+          empacotado para rodar em nuvem (GitHub Codespaces), visando o uso em ensino.
+        </p>
+      </div>
+    </section>
 
-  <h2>Arquivos do projeto</h2>
-  <p><a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">Repositório dijkstra_project no GitHub</a></p>
+    <!-- Roadmap -->
+    <section>
+      <h2>Roadmap</h2>
+      <ul class="roadmap-list">
+        <li class="feito">
+          <div class="check">✓</div>
+          <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">Criação do repositório no GitHub</a>
+        </li>
+        <li class="feito">
+          <div class="check">✓</div>
+          <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/README.md">Criação do README</a>
+        </li>
+        <li class="feito">
+          <div class="check">✓</div>
+          <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/blob/main/.gitignore">Arquivo .gitignore</a>
+        </li>
+        <li class="feito">
+          <div class="check">✓</div>
+          <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project/branches">Controle de versão com Git (ramo main e ramos por etapa)</a>
+        </li>
+        <li class="feito">
+          <div class="check">✓</div>
+          <a href="https://viniciusgomes-mechatronics.github.io/dijkstra_project/">Site do projeto no github.io</a>
+        </li>
+        <li class="pendente">
+          <div class="check">○</div>
+          <span>Ambiente Linux 24.04 (Noble) no Docker</span>
+        </li>
+        <li class="pendente">
+          <div class="check">○</div>
+          <span>ROS 2 Jazzy no Docker e no VSCode</span>
+        </li>
+        <li class="pendente">
+          <div class="check">○</div>
+          <span>Implementação do algoritmo de Dijkstra em Python</span>
+        </li>
+        <li class="pendente">
+          <div class="check">○</div>
+          <span>Simulação no Gazebo e visualização no RQT</span>
+        </li>
+      </ul>
+    </section>
 
-  <h2>Fale conosco</h2>
-  <p>Aluno: <a href="mailto:vinicius.jose1@aluno.ifsp.edu.br">vinicius.jose1@aluno.ifsp.edu.br</a><br>
-  Orientador: <a href="mailto:marangoni@ifsp.edu.br">marangoni@ifsp.edu.br</a></p>
-</main>
+    <!-- Arquivos + Contato -->
+    <section>
+      <h2>Arquivos e Contato</h2>
+      <div class="grid-2">
+        <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project" class="card link-card" target="_blank">
+          <h3>Repositório no GitHub</h3>
+          <p>Código-fonte, Dockerfile, branches e documentação completa do projeto.</p>
+        </a>
+        <div class="card">
+          <h3 style="font-size:1rem; font-weight:600; margin-bottom:0.6rem;">Fale conosco</h3>
+          <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:0.4rem;">
+            <strong>Aluno:</strong><br>
+            <a href="mailto:vinicius.jose1@aluno.ifsp.edu.br" style="color:var(--ifsp-green-dark);">vinicius.jose1@aluno.ifsp.edu.br</a>
+          </p>
+          <p style="font-size:0.95rem; color:var(--text-muted);">
+            <strong>Orientador:</strong><br>
+            <a href="mailto:marangoni@ifsp.edu.br" style="color:var(--ifsp-green-dark);">marangoni@ifsp.edu.br</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">IFSP – Campus Hortolândia</div>
+        <div>Programa PACTec • Iniciação Científica</div>
+      </div>
+      <div>
+        <div>Projeto de Navegação Autônoma com ROS 2</div>
+        <div style="margin-top:0.3rem;">
+          <a href="https://github.com/viniciusgomes-mechatronics/dijkstra_project">GitHub</a> · 
+          <a href="https://viniciusgomes-mechatronics.github.io/dijkstra_project/">Site</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
