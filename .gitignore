@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ROS2 (pastas geradas pela compilacao)
+build/
+install/
+log/
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Segredos e arquivos locais
+.env
+*.log
